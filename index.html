@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aura - dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="mainscreen">
+      <div class="mainimg">
+        <img src="./light.png" alt="" />
+      </div>
+      <div class="navbar">
+        <nav class="nav">
+          <div class="logocontainer">
+            <div class="logoicon">
+              <img width="50px" src="./logo.png" alt="" />
+            </div>
+            <div class="logotext">
+              <h4 class="ltaura">Aura</h4>
+              <p class="ltpara">productivity dashboard</p>
+            </div>
+          </div>
+          <div class="timeandicon">
+            <div class="time">
+              <h4 class="hourmin">11:46 PM</h4>
+              <div class="timedetail">
+                <span class="weekday">mon </span><span>,</span>
+                <span class="date">6</span><span class="month"> jul</span>
+              </div>
+            </div>
+            <div class="themeicon" id="changingTheme">
+              <i id="iconsnav" class="ri-sun-line"></i>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="weatherwidget">
+        <div class="weatherheading">
+          <div class="cloudSun">
+            <img
+              width="24"
+              height="24"
+              src="./icons8-partly-cloudy-day-96.png"
+              alt=""
+            />
+          </div>
+          <div class="headingweather">
+            <span class="weatherSpan">Weather</span>
+          </div>
+        </div>
+        <div class="temperature">
+          <div class="templeft">
+            <h4 class="degree">
+              Loading <sup class="sup"> <i class="ri-circle-line"></i></sup>
+            </h4>
+            <h4 class="location">Loading</h4>
+          </div>
+          <div class="tempright">
+            <span class="weatheremoji">⛅</span>
+          </div>
+        </div>
+        <div class="weathercondition">
+          <p>Condition - <span class="conditionspan">Loading</span></p>
+          <p>Humidity - <span class="humidity">Loading</span></p>
+          <p>Wind speed - <span class="windspeed">Loading</span></p>
+        </div>
+
+      </div>
+      <div class="footerdiv">
+        <footer class="footerContainer">
+          <div class="todo">
+            <img id="todoApp" width="72px" src="./todo-logo.png" alt="" />
+          </div>
+          <div class="quote">
+            <img id="quote" width="84px" src="./quote.png" alt="" />
+          </div>
+          <div class="goals">
+            <img id="goalplanner" width="72px" src="./daily-goal.png" alt="" />
+          </div>
+          <div class="timer">
+            <img id="timerApp" width="84px" src="./timer-logo.png" alt="" />
+          </div>
+          <div class="planner">
+            <img id="plannerApp" width="73px" src="./planner-logo.png" alt="" />
+          </div>
+        </footer>
+      </div>
+    </main>
+    <main class="todoappmain">
+      <section class="todosection">
+        <aside class="lefttodo">
+          <form class="todoform">
+            <input
+              id="tasktitle"
+              type="text"
+              placeholder="Enter task title"
+              required="true"
+            />
+            <textarea
+              required="true"
+              id="taskdetail"
+              placeholder="Enter task detail"
+            ></textarea>
+            <label id="checkbox">
+              <input type="checkbox" id="importantcheck" />
+              Important task
+            </label>
+            <button class="todoclasscontain" id="todobtn" type="submit">
+              Submit
+            </button>
+          </form>
+          <div class="taskprogress">Task progress</div>
+          <div class="detailContainer">
+            <h4 class="totaltask">Total task: <span id="totalnum">4</span></h4>
+            <h4 class="completedtask">
+              Completed task: <span id="completednum">2</span>
+            </h4>
+            <h4 class="pendingtask">
+              Pending task: <span id="pendingnum">2</span>
+            </h4>
+          </div>
+          <button class="backtodashboard">Back To dashboard</button>
+        </aside>
+        <main class="righttodo">
+          <div class="notask">
+            <h1>No task</h1>
+          </div>
+        </main>
+      </section>
+    </main>
+    <main class="quoteappmain">
+      <button class="quotetodashboard">Back To dashboard</button>
+      <div class="quotecontainer">
+        <span>❝</span>
+        <p class="quotecontain"></p>
+        <span> ❞</span>
+        <button class="changequotebtn">Change quote</button>
+      </div>
+    </main>
+    <main class="timerappmain">
+      <button class="timertodashboard">Back To dashboard</button>
+      <h3 class="headingtimer">Timer</h3>
+      <div class="timermid">
+        <div class="timeduration">
+          <h3 class="timedefault">
+            <span id="minutespan">25</span>
+            <p>:</p>
+            <span id="secondspan">00</span>
+          </h3>
+          <h3 class="focus">work session</h3>
+        </div>
+        <div class="timerBtns">
+          <button class="pause">Pause</button>
+          <button class="start">Start</button>
+          <button class="reset">Reset</button>
+        </div>
+        <div class="settimer">
+          <select id="timervalue">
+            <option value="work session">work session</option>
+            <option value="deep work">deep work</option>
+            <option value="break">break</option>
+          </select>
+        </div>
+      </div>
+    </main>
+    <main class="goalappmain">
+      <button class="goalstodashboard">Back To dashboard</button>
+      <h3 class="goalplannerheading">Goal planner</h3>
+      <div class="goalcontainer">
+        <div class="goalcontainerleft">
+          <div class="createplan">
+            <input type="text" placeholder="Enter goal" id="addgoalinput" />
+            <button class="addgoalbtn">Add Goal</button>
+          </div>
+          <div class="plancontainer">
+            <div class="goalplan">
+              <div class="plancontent">
+                <h3 class="planheading isacomplished">
+                  Lorem ipsum dolor sit amet.
+                </h3>
+              </div>
+              <div class="planfeature">
+                <img
+                  width="24"
+                  src="./icons8-waste-sorting-96.png"
+                  id="deleteplan"
+                  alt=""
+                />
+                <img
+                  width="24"
+                  src="./check-box.png"
+                  alt=""
+                  id="goalcompleted"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="goalprogress">
+          <h2>Goal Progress</h2>
+          <div class="progressContainer">
+            <div class="progress">
+              <div class="outer">
+                <div class="inner">65%</div>
+              </div>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                version="1.1"
+                width="190px"
+                height="190px"
+                viewBox="0 0 190 190"
+              >
+                <defs>
+                  <linearGradient id="GradientColor">
+                    <stop offset="0%" stop-color="#DA22FF" />
+                    <stop offset="100%" stop-color="#9733EE" />
+                  </linearGradient>
+                </defs>
+
+                <circle
+                  class="circlebar"
+                  cx="95"
+                  cy="95"
+                  r="85"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+
+            <div class="shortdetailgoal">
+              <p>
+                <span class="completedgoal">2</span> of
+                <span class="totalgoals">5</span>
+              </p>
+              <p class="">Goal completed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <main class="plannerappmain">
+      <button class="plannertodashboard">Back To dashboard</button>
+      <section class="plannersection">
+        <div class="leftplanner">
+          <div class="hourplan">
+            <p class="hoursnum">12:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="1"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">01:00 AM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">01:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="2"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">02:00 AM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">02:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="3"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">03:00 AM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">03:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="4"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">04:00 AM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">04:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="5"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">05:00 AM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">05:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="6"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">06:00 AM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">06:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="7"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">07:00 AM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">07:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="8"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">08:00 AM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">08:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="9"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">09:00 AM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">09:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="10"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">10:00 AM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">10:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="11"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">11:00 AM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">11:00 AM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="12"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">12:00 PM</p>
+          </div>
+        </div>
+        <div class="rightplanner">
+          <div class="hourplan">
+            <p class="hoursnum">12:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="13"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">01:00 PM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">01:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="14"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">02:00 PM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">02:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="15"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">03:00 PM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">03:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="16"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">04:00 PM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">04:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="17"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">05:00 PM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">05:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="18"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">06:00 PM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">06:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="19"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">07:00 PM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">07:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="20"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">08:00 PM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">08:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="21"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">09:00 PM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">09:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="22"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">10:00 PM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">10:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="23"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">11:00 PM</p>
+          </div>
+
+          <div class="hourplan">
+            <p class="hoursnum">11:00 PM</p>
+            <input
+              type="text"
+              class="plannerinput"
+              data-id="24"
+              placeholder="Plan write here!"
+            />
+            <p class="hoursnum">12:00 AM</p>
+          </div>
+        </div>
+      </section>
+      <button class="clearallplan">clear all</button>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>

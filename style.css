@@ -1,0 +1,889 @@
+:root {
+  --white-text: #191818;
+  --color-todo: #110f0f;
+  --fade-text-todo: #4b4141;
+  --todo-button: #69d9ff;
+  --quote-color: #000;
+  --timer-button: #468de3;
+  --timer-color: #000000;
+  --color-goal: #000;
+  --black-color: #000;
+  --stroke: rgba(43, 43, 188, 0.907);
+  --color-planner: #000;
+  --theme: radial-gradient(
+    circle at 70% 70%,
+    #69d9ff 0%,
+    #9fe8ff 25%,
+    #d9f5ff 50%,
+    #f3fbff 75%,
+    #ffffff 100%
+  );
+}
+.dark {
+  --white-text: #fffefe;
+  --color-todo: #fbf6f6;
+  --fade-text-todo: #dadce5;
+  --quote-color: #ffffff;
+  --timer-button: #347adc;
+  --todo-button: #38768b;
+  --timer-color: #ffff;
+  --black-color: #fff;
+  --stroke: #46a9cc;
+  --color-planner: #ffffffbd;
+  --theme: radial-gradient(
+    circle at 70% 70%,
+    #141b1b 0%,
+    #0d6f8f 30%,
+    #12395a 55%,
+    #0b2038 80%,
+    #08111d 100%
+  );
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+main {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  font-family: "Geist", sans-serif;
+}
+.mainscreen {
+  display: block;
+}
+.mainimg {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.navbar {
+  position: absolute;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 30px;
+}
+.navbar nav {
+  width: 90vw;
+  /* background-color: var(--glass-bg); */
+  /* background-color: rgba(179, 187, 237, 0.4); */
+  /* background-color: rgba(25, 24, 24, 0.3);  */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 10px;
+  padding: 10px 20px;
+  box-shadow: inset 0px 0px 4px #7f8596;
+}
+.logocontainer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.logotext h4 {
+  color: #000;
+}
+.logotext p {
+  font-size: 14px;
+  color: #7f8596;
+}
+.footerdiv {
+  width: 100vw;
+  position: absolute;
+  bottom: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footerdiv footer {
+  /* background-color: rgba(132, 142, 206, 0.4); */
+  /* background-color: var(--glass-bg); */
+  /* background-color: rgba(25, 24, 24, 0.3);  */
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 6px 20px;
+  box-shadow: inset 0px 0px 4px #7f8596;
+}
+.todo {
+  transition: transform 0.35s ease;
+}
+.todo:hover {
+  transform: scale(1.3);
+  display: block;
+}
+.quote {
+  transition: transform 0.35s ease;
+}
+.quote:hover {
+  transform: scale(1.3);
+}
+.goals {
+  transition: transform 0.35s ease;
+}
+.goals:hover {
+  transform: scale(1.3);
+}
+.timer {
+  transition: transform 0.35s ease;
+}
+.timer:hover {
+  transform: scale(1.3);
+}
+.planner:hover {
+  transition: transform 0.35s ease;
+}
+.planner:hover {
+  transform: scale(1.3);
+}
+.weatherwidget {
+  position: absolute;
+  top: 120px;
+  width: 18vw;
+  height: 14vw;
+  left: 5vw;
+  /* background-color: var(--glass-bg); */
+  box-shadow: inset 0px 0px 4px #7f8596;
+  border-radius: 12px;
+  padding: 8px 18px;
+}
+.weatherheading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cloudSun {
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
+  background-color: rgba(149, 132, 149, 0.449);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.headingweather span {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+}
+.temperature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.degree {
+  font-size: 38px;
+  font-weight: 700;
+}
+.sup i {
+  font-size: 14px;
+  font-weight: 900;
+}
+.location {
+  color: #7f8596;
+  font-weight: 400;
+}
+.timeandicon {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 9vw;
+  justify-content: space-between;
+}
+.time {
+  border-right: 1px solid #7f8596;
+  padding: 0px 6px;
+  width: 6.3vw;
+}
+.themeicon i {
+  cursor: pointer;
+}
+.timedetail {
+  font-size: 14px;
+  color: #7f8596;
+  text-align: center;
+}
+.location {
+  z-index: 100;
+  position: absolute;
+}
+.todoappmain {
+  display: none;
+  width: 100%;
+  height: 100%;
+  padding: 70px;
+}
+.todoappmain {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--theme);
+  background-attachment: fixed;
+}
+.todosection {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(168, 126, 167, 0.189);
+  border-radius: 40px;
+  box-shadow: inset 0px 0px 5px #000;
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+}
+.lefttodo {
+  height: 100%;
+  width: 25%;
+  background-color: rgba(168, 126, 167, 0.189);
+  box-shadow: inset 0px 0px 5px #000;
+  border-radius: 20px;
+  padding: 25px;
+}
+.todoform {
+  width: 100%;
+  border-radius: 20px;
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#tasktitle {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: rgba(168, 126, 167, 0.189);
+  box-shadow: inset 0px 0px 5px #ada1a1;
+  outline: none;
+  color: var(--color-todo);
+}
+#taskdetail {
+  width: 100%;
+  height: 150px;
+  padding: 10px;
+  border-radius: 8px;
+  resize: none;
+  font-family: "Geist";
+  background-color: rgba(168, 126, 167, 0.189);
+  box-shadow: inset 0px 0px 5px #ada1a1;
+  color: var(--color-todo);
+  outline: none;
+}
+#todobtn {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--todo-button);
+  outline: none;
+  border-radius: 10px;
+  color: var(--color-todo);
+}
+#todobtn:hover {
+  scale: 1.05;
+}
+.detailContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--fade-text-todo);
+  height: 36%;
+}
+.totaltask {
+  font-weight: 500;
+  font-size: 16px;
+}
+.completedtask {
+  font-weight: 500;
+  font-size: 16px;
+}
+.pendingtask {
+  font-weight: 500;
+  font-size: 16px;
+}
+.taskprogress {
+  text-align: center;
+  font-size: 24px;
+  color: var(--fade-text-todo);
+  font-weight: 500;
+}
+.righttodo {
+  min-height: 100%;
+  width: 75%;
+  background-color: rgba(168, 126, 167, 0.189);
+  box-shadow: inset 0px 0px 5px #000;
+  border-radius: 20px;
+  color: var(--fade-text-todo);
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  gap: 10px;
+  padding: 20px;
+}
+.righttodo::-webkit-scrollbar {
+  display: none;
+}
+.tasktodo {
+  padding: 10px;
+  background-color: rgba(168, 126, 167, 0.189);
+  box-shadow: inset 0px 0px 5px #000;
+  border-radius: 10px;
+}
+.tasktodohead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.checkall {
+  background-color: rgba(152, 94, 151, 0.589);
+  box-shadow: inset 0px 0px 5px #000;
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.important {
+  background-color: rgba(152, 94, 151, 0.589);
+  box-shadow: inset 0px 0px 5px #000;
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.waste {
+  background-color: rgba(152, 94, 151, 0.589);
+  box-shadow: inset 0px 0px 5px #000;
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.taskfunction {
+  display: flex;
+  gap: 8px;
+}
+.checkall {
+  cursor: pointer;
+}
+.waste {
+  cursor: pointer;
+}
+.important {
+  cursor: pointer;
+}
+.backtodashboard {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--todo-button);
+  color: var(--color-todo);
+  cursor: pointer;
+  width: 100%;
+}
+.backtodashboard:hover {
+  scale: 1.05;
+}
+.quoteappmain {
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.quoteappmain {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--theme);
+  background-attachment: fixed;
+}
+.quotecontainer {
+  width: 80vw;
+  height: 60px;
+  padding: 30px;
+  border-radius: 20px;
+  background-color: rgba(168, 126, 167, 0.189);
+  box-shadow: inset 0px 0px 5px #ada1a1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--quote-color);
+  position: relative;
+}
+.quotecontainer span {
+  font-size: 24px;
+}
+.quotetodashboard {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--todo-button);
+  color: var(--color-todo);
+  width: 150px;
+  position: absolute;
+  cursor: pointer;
+  top: 30px;
+  left: 30px;
+}
+.quotetodashboard:hover {
+  scale: 1.05;
+}
+.timerappmain {
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+}
+.timerappmain {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--theme);
+  background-attachment: fixed;
+}
+.timertodashboard {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--todo-button);
+  color: var(--color-todo);
+  width: 150px;
+  position: absolute;
+  cursor: pointer;
+  top: 30px;
+  left: 30px;
+}
+.timertodashboard:hover {
+  scale: 1.05;
+}
+.timermid {
+  width: 30vw;
+  height: 35vh;
+  background-color: rgba(168, 126, 167, 0.189);
+  box-shadow: inset 0px 0px 5px #ada1a1;
+  border-radius: 10px;
+  padding: 20px;
+}
+.headingtimer {
+  font-size: 28px;
+  color: var(--timer-color);
+}
+.timeduration {
+  width: 100%;
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+}
+.timedefault {
+  font-size: 38px;
+  color: var(--timer-color);
+}
+.focus {
+  font-size: 20px;
+  color: #7f8596;
+  font-weight: 400;
+}
+.timerBtns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 35%;
+}
+.pause {
+  padding: 10px 26px;
+  font-size: 18px;
+  border-radius: 10px;
+  background-color: var(--timer-button);
+  color: var(--timer-color);
+  cursor: pointer;
+}
+.start {
+  padding: 10px 26px;
+  font-size: 18px;
+  border-radius: 10px;
+  background-color: var(--timer-button);
+  color: var(--timer-color);
+  cursor: pointer;
+}
+.reset {
+  padding: 10px 26px;
+  font-size: 18px;
+  border-radius: 10px;
+  background-color: var(--timer-button);
+  color: var(--timer-color);
+  cursor: pointer;
+}
+.settimer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 15%;
+  gap: 10px;
+}
+.subtimer {
+  padding: 3px;
+  border-radius: 4px;
+  font-size: 18px;
+  background-color: var(--timer-button);
+}
+.addtimer {
+  padding: 3px;
+  border-radius: 4px;
+  font-size: 18px;
+  background-color: var(--timer-button);
+}
+#timervalue {
+  font-size: 20px;
+}
+.settimer select {
+  background-color: rgba(255, 255, 255, 0.286);
+  outline: none;
+  cursor: pointer;
+  color: black;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.timedefault {
+  display: flex;
+}
+#checkbox {
+  cursor: pointer;
+  color: var(--color-todo);
+}
+#checkbox input {
+  cursor: pointer;
+}
+.notask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.notask h1 {
+  font-size: 40px;
+}
+.fadechecktask {
+  background-color: rgba(168, 126, 167, 0.189);
+  opacity: 0.5;
+}
+.goalappmain {
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.goalappmain {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--theme);
+  background-attachment: fixed;
+}
+.goalstodashboard {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--todo-button);
+  color: var(--color-todo);
+  width: 150px;
+  position: absolute;
+  cursor: pointer;
+  top: 30px;
+  left: 30px;
+}
+.goalstodashboard:hover {
+  scale: 1.05;
+}
+.goalcontainer {
+  height: 70%;
+  width: 70%;
+  background-color: rgba(168, 126, 167, 0.189);
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  gap: 20px;
+}
+.goalcontainerleft {
+  width: 73%;
+  height: 100%;
+}
+.createplan {
+  width: 100%;
+}
+.goalplannerheading {
+  color: var(--black-color);
+}
+.addgoalbtn {
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #347adc;
+  border: none;
+  cursor: pointer;
+  color: var(--black-color);
+}
+.addgoalbtn:hover {
+  scale: 1.05;
+}
+#addgoalinput {
+  width: 88%;
+  padding: 12px;
+  background-color: rgba(168, 126, 167, 0.189);
+  outline: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--black-color);
+}
+.plancontainer {
+  width: 100%;
+  height: 88%;
+  background-color: rgba(168, 126, 167, 0.189);
+  margin-top: 20px;
+  overflow-y: scroll;
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.plancontainer::-webkit-scrollbar {
+  display: none;
+}
+.plancontent {
+  width: 85%;
+}
+.planfeature {
+  width: 15%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 10px;
+  right: 4px;
+  gap: 10px;
+}
+.goalplan {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(168, 126, 167, 0.289);
+  padding: 10px;
+  border-radius: 8px;
+  position: relative;
+  color: var(--color-goal);
+}
+#deleteplan {
+  cursor: pointer;
+}
+#goalcompleted {
+  cursor: pointer;
+}
+.goalprogress {
+  width: 27%;
+  height: 100%;
+  background-color: rgba(168, 126, 167, 0.289);
+  border-radius: 20px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 30px;
+  color: var(--black-color);
+}
+.progressContainer {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.progress {
+  width: 190px;
+  height: 190px;
+  position: relative;
+}
+.outer {
+  width: 190px;
+  height: 190px;
+  box-shadow:
+    6px 6px 10px -1px rgba(0, 0, 0, 0.15),
+    -6px -6px 10px -1px rgba(149, 132, 149, 0.449);
+  border-radius: 50%;
+  padding: 20px;
+}
+.inner {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  box-shadow:
+    inset 4px 4px 6px -1px rgba(0, 0, 0, 0.2),
+    inset -4px -4px 6px -1px rgba(0, 0, 0, 0.2),
+    -0.5px -0.5px 0px rgba(0, 0, 0, 0.2),
+    0.5px 0.5px 0px rgba(0, 0, 0, 0.15),
+    0px 12px 10px -10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+.shortdetailgoal p {
+  text-align: center;
+  font-size: 18px;
+}
+.circlebar {
+  fill: none;
+  stroke-width: 20px;
+  stroke: var(--stroke);
+  stroke-dasharray: 534.28571;
+  stroke-dashoffset: 534.28571;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 190px;
+  height: 190px;
+  transform: rotate(-90deg);
+}
+.nogoalhere {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.planheading {
+  font-weight: 500;
+  color: var(--black-color);
+  text-transform: capitalize;
+}
+.isacomplished {
+  opacity: 0.3;
+}
+.plannerappmain {
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.plannerappmain {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--theme);
+  background-attachment: fixed;
+}
+.plannertodashboard {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--todo-button);
+  color: var(--color-todo);
+  width: 150px;
+  position: absolute;
+  cursor: pointer;
+  top: 30px;
+  left: 30px;
+}
+.plannertodashboard:hover {
+  scale: 1.05;
+}
+.plannersection {
+  height: 70%;
+  width: 70%;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  color: var(--color-planner);
+}
+.leftplanner {
+  width: 50%;
+  height: 100%;
+  border-radius: 25px;
+  background-color: rgba(168, 126, 167, 0.189);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.rightplanner {
+  width: 50%;
+  height: 100%;
+  border-radius: 25px;
+  background-color: rgba(168, 126, 167, 0.189);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.hourplan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 8%;
+  gap: 10px;
+}
+.hourplan input {
+  background-color: rgba(168, 126, 167, 0.189);
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  width: 70%;
+  height: 80%;
+  outline: none;
+  color: var(--black-color);
+}
+.hoursnum {
+  font-size: 13px;
+  display: flex;
+  gap: 6px;
+}
+.weathercondition {
+  color: #4a4f5b;
+  font-size: 16px;
+  margin-top: 30px;
+}
+.clearallplan {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--todo-button);
+  color: var(--color-todo);
+  width: 150px;
+  position: absolute;
+  cursor: pointer;
+  bottom: 10%;
+  right: 15%;
+}
+.clearallplan:hover {
+  scale: 1.05;
+}
+.changequotebtn{
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--todo-button);
+  color: var(--color-todo);
+  width: 150px;
+  position: absolute;
+  cursor: pointer;
+  top: 65px;
+  right: 5px;
+}
+.changequotebtn:hover{
+  scale: 1.05;
+}
+.weatheremoji{
+  font-size: 40px;
+}
